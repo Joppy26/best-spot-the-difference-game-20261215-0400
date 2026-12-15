@@ -1,0 +1,99 @@
+/* Lantern Harbor frame: deep harbor navy, lantern amber accents, panels
+   side by side with the counter impossible to miss. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: radial-gradient(1200px 700px at 50% -10%, #2b3a67 0%, #141d38 55%, #0c1226 100%);
+  color: #f4ecd8;
+  min-height: 100vh;
+  padding: 14px 18px 20px;
+}
+
+#hud {
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+  max-width: 1280px; margin: 0 auto 12px;
+}
+.brand h1 { font-size: 30px; letter-spacing: 0.5px; color: #ffd98a; }
+.brand p { font-size: 14px; color: #c9c2e0; font-style: italic; }
+
+.stat { text-align: center; }
+.stat label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #9aa3c7; }
+.stat span { font-size: 26px; font-variant-numeric: tabular-nums; }
+#clock.low { color: #ef6f6c; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+
+#counter-box { background: rgba(255, 217, 138, 0.1); border: 1.5px solid #ffd98a;
+  border-radius: 12px; padding: 6px 18px 10px; }
+#counter { font-size: 30px; font-weight: bold; color: #ffd98a; }
+#pips { display: flex; gap: 5px; justify-content: center; margin-top: 4px; }
+.pip { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #ffd98a; }
+.pip-found { background: #7bd3a8; border-color: #7bd3a8; }
+
+.actions { margin-left: auto; display: flex; gap: 10px; }
+button {
+  font-family: inherit; font-size: 15px; cursor: pointer;
+  background: #24305e; color: #f4ecd8; border: 1.5px solid #6f7bb3;
+  border-radius: 10px; padding: 9px 16px;
+}
+button:hover:not(:disabled) { background: #31407a; border-color: #ffd98a; }
+button:disabled { opacity: 0.45; cursor: default; }
+
+#stage {
+  display: flex; gap: 14px; align-items: flex-start; justify-content: center;
+  max-width: 1280px; margin: 0 auto;
+}
+.panel-wrap { text-align: center; }
+.panel-wrap figcaption {
+  font-size: 14px; letter-spacing: 2px; text-transform: uppercase;
+  color: #c9c2e0; margin-bottom: 6px;
+}
+.panel-wrap canvas {
+  width: min(560px, 43.5vw); height: auto; display: block;
+  border: 3px solid #6f7bb3; border-radius: 10px; cursor: crosshair;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  background: #1a2447;
+}
+.panel-wrap.shake canvas { animation: shake 0.4s; border-color: #ef6f6c; }
+@keyframes shake {
+  20% { transform: translateX(-7px); } 40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); } 80% { transform: translateX(3px); }
+}
+#vs { font-size: 34px; color: #ffd98a; align-self: center; }
+
+#found-box {
+  width: 190px; background: rgba(20, 28, 56, 0.75);
+  border: 1.5px solid #46538a; border-radius: 12px; padding: 12px 14px;
+}
+#found-box h2 { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: #ffd98a; margin-bottom: 8px; }
+#found-list { list-style: none; font-size: 13.5px; line-height: 1.45; }
+#found-list li { padding: 3px 0 3px 18px; position: relative; color: #d8f2e2; }
+#found-list li::before { content: '✓'; position: absolute; left: 0; color: #7bd3a8; }
+.keys { margin-top: 12px; font-size: 12.5px; line-height: 1.6; color: #9aa3c7; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 34px; transform: translate(-50%, 16px);
+  background: #1e2a52; border: 1.5px solid #7bd3a8; color: #eafff2;
+  font-size: 17px; padding: 10px 22px; border-radius: 999px;
+  opacity: 0; pointer-events: none; transition: all 0.25s;
+}
+.toast-show { opacity: 1; transform: translate(-50%, 0); }
+.toast-bad { border-color: #ef6f6c; color: #ffe3e1; }
+
+#overlay {
+  position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+  background: rgba(8, 12, 28, 0.72); z-index: 5;
+}
+#overlay.show { display: flex; }
+.card {
+  background: linear-gradient(160deg, #24305e, #18224a);
+  border: 2px solid #ffd98a; border-radius: 18px; padding: 34px 44px;
+  text-align: center; max-width: 520px; box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+}
+.card h2 { font-size: 32px; color: #ffd98a; margin-bottom: 12px; }
+.card p { font-size: 16.5px; line-height: 1.55; color: #e6e0f2; }
+#overlay-stars { font-size: 34px; color: #ffd166; letter-spacing: 6px; margin: 10px 0 2px; }
+.card button { margin-top: 18px; font-size: 18px; padding: 12px 34px;
+  background: #b85c2e; border-color: #ffd98a; }
+.card button:hover { background: #d06a36; }
